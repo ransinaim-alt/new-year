@@ -1,11 +1,138 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <title>Selamat Tahun Baru</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Year 2027</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#26376b,#080d20 70%);color:white;font-family:Arial;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:650px;margin:auto;padding:35px 18px}
+h1{font-size:clamp(42px,10vw,75px);margin:35px 0 10px;text-shadow:0 0 25px #55f4ff}
+h1 span{color:#ffd66b}
+p{color:#b9c6e8;font-size:14px;line-height:1.6}
+.count{display:flex;justify-content:center;gap:9px;margin:28px 0}
+.time{background:#ffffff13;border:1px solid #ffffff25;padding:15px 10px;border-radius:13px;flex:1}
+.time b{display:block;color:#ffd66b;font-size:27px}
+.time small{font-size:10px}
+.panel{background:#131d3ceF;border:1px solid #ffffff25;border-radius:18px;padding:22px;margin:22px 0}
+button{border:0;border-radius:10px;padding:12px 17px;background:#55f4ff;color:#081126;font-weight:bold;cursor:pointer;margin:5px}
+input{padding:12px;border-radius:9px;border:1px solid #ffffff35;background:#080d20;color:white;width:100%;margin:8px 0}
+#arena{height:210px;background:#0a1432;border-radius:12px;position:relative;overflow:hidden;margin:15px 0}
+.star{position:absolute;font-size:30px;background:none;padding:0}
+#message{color:#ffd66b}
+</style>
 </head>
-<body style="text-align:center; font-family:Arial;">
-  <h1>🎉 Selamat Tahun Baru 2026 🎉</h1>
-  <p>Website pertamaku dibuat dari HP 🚀</p>
-  <p>Terima kasih sudah berkunjung 🤍</p>
+<body>
+<canvas id="sky"></canvas>
+<main>
+
+<h3 style="color:#55f4ff;letter-spacing:3px">✦ NEW YEAR FESTIVAL ✦</h3>
+<h1>HAPPY NEW<br><span>YEAR 2027</span></h1>
+<p>New year, new dreams, new beginnings. 🎉</p>
+
+<div class="count">
+<div class="time"><b id="d">00</b><small>HARI</small></div>
+<div class="time"><b id="h">00</b><small>JAM</small></div>
+<div class="time"><b id="m">00</b><small>MENIT</small></div>
+<div class="time"><b id="s">00</b><small>DETIK</small></div>
+</div>
+
+<button onclick="show()">🎆 Kembang Api</button>
+
+<div class="panel">
+<h2>⭐ Tangkap Bintang</h2>
+<p>Tangkap bintang sebanyak mungkin dalam 20 detik!</p>
+<p>Skor: <b id="score">0</b> | Waktu: <b id="time">20</b></p>
+<div id="arena">Siap bermain?</div>
+<button onclick="start()">Mulai Bermain</button>
+<p id="message"></p>
+</div>
+
+<div class="panel">
+<h2>🌠 Harapan 2027</h2>
+<input id="wish" placeholder="Tuliskan harapanmu...">
+<button onclick="saveWish()">Simpan Harapan</button>
+<p id="result"></p>
+</div>
+
+<div class="panel">
+<h2>🎁 Mystery Box</h2>
+<div id="gift" style="font-size:70px">🎁</div>
+<button onclick="gift()">Buka Kejutan</button>
+<p id="giftText"></p>
+</div>
+
+<p>✨ Semoga tahun 2027 menjadi tahun terbaikmu!</p>
+</main>
+
+<script>
+// COUNTDOWN
+function clock(){
+let x=Math.max(0,new Date(2027,0,1)-Date.now());
+[d,h,m,s].forEach((e,i)=>e.textContent=
+String([Math.floor(x/864e5),Math.floor(x/36e5)%24,Math.floor(x/6e4)%60,Math.floor(x/1e3)%60][i]).padStart(2,"0"));
+}
+let d=document.getElementById("d"),h=document.getElementById("h"),m=document.getElementById("m"),s=document.getElementById("s");
+clock();setInterval(clock,1000);
+
+// GAME
+let score=0,t=20,playing=false,loop,timer;
+function start(){
+clearInterval(loop);clearInterval(timer);
+score=0;t=20;playing=true;
+document.getElementById("score").textContent=0;
+document.getElementById("time").textContent=20;
+let a=document.getElementById("arena");a.innerHTML="";
+function spawn(){
+if(!playing)return;
+let b=document.createElement("button");
+b.className="star";b.textContent="⭐";
+b.style.left=Math.random()*85+"%";
+b.style.top=Math.random()*75+"%";
+a.appendChild(b);
+b.onclick=()=>{if(playing){score++;document.getElementById("score").textContent=score;b.remove()}};
+setTimeout(()=>b.remove(),1000);
+}
+spawn();loop=setInterval(spawn,550);
+timer=setInterval(()=>{
+t--;document.getElementById("time").textContent=t;
+if(t<=0){playing=false;clearInterval(loop);clearInterval(timer);a.textContent="WAKTU HABIS! 🎉";document.getElementById("message").textContent="Skor akhir: "+score}
+},1000);
+}
+
+// HARAPAN
+function saveWish(){
+let v=document.getElementById("wish").value.trim();
+document.getElementById("result").textContent=v?"🌟 Harapanmu: "+v:"Tuliskan harapan dahulu!";
+}
+
+// KEJUTAN
+function gift(){
+let a=["Teruslah bermimpi dan berusaha! 🚀","Jadikan tahun ini penuh prestasi! 🏆","Semoga semua harapan baik tercapai! ✨","Jangan berhenti belajar! 🌟"];
+document.getElementById("gift").textContent="🎊";
+document.getElementById("giftText").textContent=a[Math.floor(Math.random()*a.length)];
+}
+
+// FIREWORKS
+let c=document.getElementById("sky"),ctx=c.getContext("2d"),W,H,ps=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+onresize=resize;resize();
+function burst(x,y){
+for(let i=0;i<55;i++){
+let a=Math.random()*Math.PI*2,v=1+Math.random()*5;
+ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:60,color:["#55f4ff","#ffd66b","#ff65b7","#a77bff"][i%4]});
+}}
+function show(){for(let i=0;i<5;i++)setTimeout(()=>burst(Math.random()*W,Math.random()*H*.6),i*250)}
+function animate(){
+ctx.clearRect(0,0,W,H);
+ps=ps.filter(p=>p.l>0);
+ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.l--;ctx.globalAlpha=p.l/60;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fill()});
+ctx.globalAlpha=1;requestAnimationFrame(animate);
+}
+animate();setTimeout(show,500);
+</script>
 </body>
 </html>
